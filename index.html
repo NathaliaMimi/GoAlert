@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoAlert - Denúncias Anónimas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/font/lucide.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navegação -->
+    <nav class="bg-slate-900 text-white p-4 sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- Logo Brand -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showSection('home')">
+                <div class="text-red-600 flex items-center justify-center">
+                    <!-- SVG do Logo Baseado na Imagem Gerada (Escudo + Sino + Cursor) -->
+                    <svg width="42" height="42" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="logo-shadow">
+                        <!-- Shield Background -->
+                        <path d="M12 2L4 5V11C4 16.5 12 21 12 21C12 21 20 16.5 20 11V5L12 2Z" fill="#0f172a" stroke="currentColor" stroke-width="1.5"/>
+                        <!-- Bell Icon inside -->
+                        <path d="M12 7C10.34 7 9 8.34 9 10V13.5L8 14.5V15.5H16V14.5L15 13.5V10C15 8.34 13.66 7 12 7Z" fill="currentColor"/>
+                        <path d="M12 17.5C12.55 17.5 13 17.05 13 16.5H11C11 17.05 11.45 17.5 12 17.5Z" fill="currentColor"/>
+                        <!-- Cursor/Arrow clicking it -->
+                        <path d="M16 16L18.5 21L20 20L17.5 15L16 16Z" fill="currentColor" stroke="#0f172a" stroke-width="0.5"/>
+                    </svg>
+                </div>
+                <span class="text-2xl font-bold tracking-tight">Go<span class="text-red-600">Alert</span></span>
+            </div>
+
+            <div class="hidden md:flex gap-6 text-sm font-medium">
+                <button onclick="showSection('home')" class="hover:text-red-500 transition">Início</button>
+                <button onclick="showSection('report')" class="hover:text-red-500 transition">Nova Denúncia</button>
+                <button onclick="showSection('status')" class="hover:text-red-500 transition">Consultar Protocolo</button>
+            </div>
+            
+            <button onclick="showSection('report')" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-full font-bold text-sm transition shadow-lg flex items-center gap-2">
+                <i class="lucide-plus size-4"></i> Denunciar
+            </button>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-4xl">
+        
+        <!-- Seção Home -->
+        <section id="section-home" class="space-y-12 animate-fade-in">
+            <div class="text-center space-y-6 pt-8">
+                <!-- Logo Grande de Destaque -->
+                <div class="flex justify-center mb-4">
+                    <div class="bg-white p-8 rounded-3xl shadow-2xl border border-slate-100 group">
+                        <svg width="100" height="100" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="transition-transform group-hover:scale-110 duration-300">
+                            <!-- Shield Background -->
+                            <path d="M12 2L4 5V11C4 16.5 12 21 12 21C12 21 20 16.5 20 11V5L12 2Z" fill="#0f172a" stroke="#dc2626" stroke-width="1"/>
+                            <!-- Bell Icon inside -->
+                            <path d="M12 7C10.34 7 9 8.34 9 10V13.5L8 14.5V15.5H16V14.5L15 13.5V10C15 8.34 13.66 7 12 7Z" fill="#dc2626"/>
+                            <path d="M12 17.5C12.55 17.5 13 17.05 13 16.5H11C11 17.05 11.45 17.5 12 17.5Z" fill="#dc2626"/>
+                            <!-- Cursor/Arrow clicking it -->
+                            <path d="M16 16L18.5 21L20 20L17.5 15L16 16Z" fill="#dc2626" stroke="#0f172a" stroke-width="0.5"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800">Sua voz é a nossa <span class="text-red-600">segurança.</span></h1>
+                <p class="text-slate-600 text-lg max-w-2xl mx-auto">Colabore com a sua comunidade de forma 100% anónima. Relate incidentes, ajude o meio ambiente e garanta os seus direitos com total sigilo.</p>
+                
+                <div class="flex flex-wrap justify-center gap-4 pt-4">
+                    <button onclick="showSection('report')" class="bg-slate-900 text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-slate-800 transition shadow-lg">
+                        <i class="lucide-megaphone size-5"></i> Abrir Denúncia
+                    </button>
+                    <button onclick="showSection('status')" class="bg-white border-2 border-slate-200 text-slate-700 px-8 py-3 rounded-xl font-bold flex items-center gap-2 hover:border-red-500 transition">
+                        <i class="lucide-search size-5"></i> Acompanhar Status
+                    </button>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center md:text-left">
+                    <i class="lucide-eye-off text-red-600 mb-4 text-3xl"></i>
+                    <h3 class="font-bold text-slate-800 mb-2">100% Anónimo</h3>
+                    <p class="text-slate-500 text-sm">Não rastreamos IP nem solicitamos dados pessoais durante o processo.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center md:text-left">
+                    <i class="lucide-lock text-red-600 mb-4 text-3xl"></i>
+                    <h3 class="font-bold text-slate-800 mb-2">Criptografado</h3>
+                    <p class="text-slate-500 text-sm">Todas as informações e evidências são armazenadas de forma segura.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center md:text-left">
+                    <i class="lucide-check-circle text-red-600 mb-4 text-3xl"></i>
+                    <h3 class="font-bold text-slate-800 mb-2">Resolutivo</h3>
+                    <p class="text-slate-500 text-sm">Nossa equipa encaminha as denúncias para os órgãos competentes em tempo recorde.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Denúncia -->
+        <section id="section-report" class="hidden">
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-10 border border-slate-100">
+                <div id="report-stepper" class="mb-8">
+                    <div class="flex items-center justify-between max-w-xs mx-auto">
+                        <div class="step-indicator bg-red-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold" data-step="1">1</div>
+                        <div class="h-1 bg-slate-200 flex-grow mx-2"></div>
+                        <div class="step-indicator bg-slate-200 text-slate-500 w-8 h-8 rounded-full flex items-center justify-center font-bold" data-step="2">2</div>
+                        <div class="h-1 bg-slate-200 flex-grow mx-2"></div>
+                        <div class="step-indicator bg-slate-200 text-slate-500 w-8 h-8 rounded-full flex items-center justify-center font-bold" data-step="3">3</div>
+                    </div>
+                </div>
+
+                <form id="reportForm" onsubmit="handleReportSubmit(event)">
+                    <div id="step-1" class="space-y-6">
+                        <h2 class="text-2xl font-bold text-slate-800">Selecione o tipo de denúncia</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Categorias (Blocos A, B, C, D) -->
+                            <div class="p-4 border rounded-xl bg-slate-50 space-y-3">
+                                <h3 class="font-bold text-slate-700 flex items-center gap-2">
+                                    <i class="lucide-shield-alert text-red-600"></i> Segurança e Violência
+                                </h3>
+                                <div class="grid grid-cols-1 gap-2">
+                                    <label class="flex items-center gap-2 text-sm p-2 bg-white rounded border hover:border-red-500 cursor-pointer transition">
+                                        <input type="radio" name="category" value="Violência contra a mulher" required> Violência contra a mulher
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm p-2 bg-white rounded border hover:border-red-500 cursor-pointer transition">
+                                        <input type="radio" name="category" value="Violência contra crianças"> Violência contra crianças
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm p-2 bg-white rounded border hover:border-red-500 cursor-pointer transition">
+                                        <input type="radio" name="category" value="Furto/Roubo"> Furto / Roubo
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm p-2 bg-white rounded border hover:border-red-500 cursor-pointer transition">
+                                        <input type="radio" name="category" value="Drogas e Atividades Suspeitas"> Drogas e Atividade Suspeita
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="p-4 border rounded-xl bg-slate-50 space-y-3">
+                                <h3 class="font-bold text-slate-700 flex items-center gap-2">
+                                    <i class="lucide-users text-blue-600"></i> Direitos e Conduta
+                                </h3>
+                                <div class="grid grid-cols-1 gap-2">
+                                    <label class="flex items-center gap-2 text-sm p-2 bg-white rounded border hover:border-red-500 cursor-pointer transition">
+                                        <input type="radio" name="category" value="Assédio moral/sexual"> Assédio moral/sexual
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm p-2 bg-white rounded border hover:border-red-500 cursor-pointer transition">
+                                        <input type="radio" name="category" value="Bullying/Cyberbullying"> Bullying / Cyberbullying
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm p-2 bg-white rounded border hover:border-red-500 cursor-pointer transition">
+                                        <input type="radio" name="category" value="Discriminação"> Discriminação
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="p-4 border rounded-xl bg-slate-50 space-y-3">
+                                <h3 class="font-bold text-slate-700 flex items-center gap-2">
+                                    <i class="lucide-leaf text-green-600"></i> Meio Ambiente
+                                </h3>
+                                <div class="grid grid-cols-1 gap-2">
+                                    <label class="flex items-center gap-2 text-sm p-2 bg-white rounded border hover:border-red-500 cursor-pointer transition">
+                                        <input type="radio" name="category" value="Maus-tratos a animais"> Maus-tratos a animais
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm p-2 bg-white rounded border hover:border-red-500 cursor-pointer transition">
+                                        <input type="radio" name="category" value="Crimes ambientais"> Crimes ambientais
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="p-4 border rounded-xl bg-slate-50 space-y-3">
+                                <h3 class="font-bold text-slate-700 flex items-center gap-2">
+                                    <i class="lucide-map-pin text-purple-600"></i> Cidade
+                                </h3>
+                                <div class="grid grid-cols-1 gap-2">
+                                    <label class="flex items-center gap-2 text-sm p-2 bg-white rounded border hover:border-red-500 cursor-pointer transition">
+                                        <input type="radio" name="category" value="Infraestrutura Urbana"> Infraestrutura urbana
+                                    </label>
+                                    <label class="flex items-center gap-2 text-sm p-2 bg-white rounded border hover:border-red-500 cursor-pointer transition">
+                                        <input type="radio" name="category" value="Serviços Públicos"> Serviços públicos
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-end pt-4">
+                            <button type="button" onclick="nextStep(1, 2)" class="bg-slate-900 text-white px-8 py-3 rounded-xl font-bold hover:bg-slate-800 transition">Próximo</button>
+                        </div>
+                    </div>
+
+                    <div id="step-2" class="hidden space-y-6">
+                        <h2 class="text-2xl font-bold text-slate-800">Localização e Detalhes</h2>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <input type="text" id="report-rua" placeholder="Rua / Avenida" class="w-full p-3 rounded-lg border focus:ring-2 focus:ring-red-500 outline-none">
+                            <input type="text" id="report-bairro" placeholder="Bairro" class="w-full p-3 rounded-lg border focus:ring-2 focus:ring-red-500 outline-none">
+                            <input type="text" id="report-referencia" placeholder="Ponto de Referência" class="md:col-span-2 w-full p-3 rounded-lg border focus:ring-2 focus:ring-red-500 outline-none">
+                            <textarea id="report-desc" rows="4" placeholder="Descrição dos factos..." class="md:col-span-2 w-full p-3 rounded-lg border focus:ring-2 focus:ring-red-500 outline-none"></textarea>
+                        </div>
+                        <div class="flex justify-between pt-4">
+                            <button type="button" onclick="nextStep(2, 1)" class="text-slate-500 px-6 py-2 font-bold hover:underline">Voltar</button>
+                            <button type="button" onclick="nextStep(2, 3)" class="bg-slate-900 text-white px-8 py-3 rounded-xl font-bold hover:bg-slate-800 transition">Próximo</button>
+                        </div>
+                    </div>
+
+                    <div id="step-3" class="hidden space-y-6 text-center">
+                        <h2 class="text-2xl font-bold text-slate-800">Anexar Provas e Enviar</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="border-2 border-dashed border-slate-200 p-6 rounded-xl hover:border-red-500 transition cursor-pointer">
+                                <i class="lucide-image text-slate-400 mb-2 block text-2xl"></i>
+                                <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Imagem</span>
+                            </div>
+                            <div class="border-2 border-dashed border-slate-200 p-6 rounded-xl hover:border-red-500 transition cursor-pointer">
+                                <i class="lucide-video text-slate-400 mb-2 block text-2xl"></i>
+                                <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Vídeo</span>
+                            </div>
+                            <div class="border-2 border-dashed border-slate-200 p-6 rounded-xl hover:border-red-500 transition cursor-pointer">
+                                <i class="lucide-file-text text-slate-400 mb-2 block text-2xl"></i>
+                                <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Documento</span>
+                            </div>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg border border-red-200 text-left">
+                            <p class="text-sm text-red-800 font-medium">Atenção: A denúncia é anónima e protegida por criptografia de ponta a ponta.</p>
+                        </div>
+                        <div class="flex justify-between pt-4">
+                            <button type="button" onclick="nextStep(3, 2)" class="text-slate-500 px-6 py-2 font-bold hover:underline">Voltar</button>
+                            <button type="submit" class="bg-red-600 text-white px-10 py-3 rounded-xl font-bold text-lg hover:bg-red-700 transition shadow-lg">Finalizar Envio</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Seção de Consulta -->
+        <section id="section-status" class="hidden space-y-8 animate-fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-10 border border-slate-100">
+                <div class="text-center space-y-2 mb-8">
+                    <h2 class="text-3xl font-bold text-slate-800">Acompanhamento</h2>
+                    <p class="text-slate-500">Introduza o seu código GA para verificar o progresso.</p>
+                </div>
+                <div class="max-w-md mx-auto flex gap-2">
+                    <input type="text" id="search-protocol" placeholder="GA-XXXXXXXX" class="flex-grow p-4 rounded-xl border focus:ring-2 focus:ring-red-500 outline-none uppercase font-mono tracking-widest">
+                    <button onclick="searchProtocol()" class="bg-slate-900 text-white px-8 py-2 rounded-xl font-bold hover:bg-slate-800 transition shadow-md">Buscar</button>
+                </div>
+
+                <div id="protocol-result" class="hidden border-t pt-8 space-y-8 mt-8">
+                    <div class="flex justify-between items-center flex-wrap gap-4">
+                        <div>
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Protocolo</span>
+                            <h3 id="res-protocol" class="text-xl font-bold text-slate-800 font-mono">---</h3>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Data</span>
+                            <p id="res-date" class="text-slate-600 font-medium">---</p>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="relative py-4 px-2">
+                        <div class="absolute h-1 bg-slate-100 top-1/2 left-0 right-0 -translate-y-1/2 z-0"></div>
+                        <div id="status-progress" class="absolute h-1 bg-red-600 top-1/2 left-0 -translate-y-1/2 z-10 transition-all duration-1000" style="width: 25%"></div>
+                        <div class="relative z-20 flex justify-between text-[10px] md:text-xs font-bold">
+                            <div class="text-center"><div id="dot-received" class="w-5 h-5 rounded-full bg-red-600 border-4 border-white shadow mb-1 mx-auto"></div>Recebida</div>
+                            <div class="text-center"><div id="dot-analysis" class="w-5 h-5 rounded-full bg-slate-200 border-4 border-white shadow mb-1 mx-auto"></div>Análise</div>
+                            <div class="text-center"><div id="dot-forwarded" class="w-5 h-5 rounded-full bg-slate-200 border-4 border-white shadow mb-1 mx-auto"></div>Encaminhada</div>
+                            <div class="text-center"><div id="dot-completed" class="w-5 h-5 rounded-full bg-slate-200 border-4 border-white shadow mb-1 mx-auto"></div>Concluída</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 text-sm">
+                        <p class="mb-2"><span class="font-bold text-slate-700">Categoria:</span> <span id="res-category" class="text-slate-600">---</span></p>
+                        <p class="mb-4"><span class="font-bold text-slate-700">Local:</span> <span id="res-location" class="text-slate-600">---</span></p>
+                        <div class="border-t border-slate-200 pt-3 italic text-slate-500" id="res-update">
+                            Aguardando atualização oficial.
+                        </div>
+                    </div>
+                </div>
+
+                <div id="protocol-empty" class="hidden text-center py-10">
+                    <p class="text-slate-400 font-medium">Protocolo não encontrado ou inválido.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sucesso -->
+        <section id="section-success" class="hidden text-center py-12 animate-fade-in">
+            <div class="bg-white rounded-2xl shadow-2xl p-10 max-w-lg mx-auto border border-slate-100 space-y-6">
+                <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto">
+                    <i class="lucide-check text-4xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-800">Envio Concluído</h2>
+                <p class="text-slate-500">Guarde o seu protocolo para consultas futuras:</p>
+                <div class="bg-slate-900 text-red-500 p-6 rounded-xl text-3xl font-mono font-bold tracking-widest relative">
+                    <span id="final-protocol">GA-XXXXXX</span>
+                    <button onclick="copyProtocol()" class="absolute right-2 top-2 text-white/50 hover:text-red-500 p-2 transition-colors">
+                        <i class="lucide-copy size-5"></i>
+                    </button>
+                </div>
+                <button onclick="showSection('status')" class="w-full bg-slate-800 text-white py-4 rounded-xl font-bold hover:bg-slate-700 transition shadow-lg">Verificar Status</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-white border-t border-slate-200 py-10 text-center mt-auto">
+        <div class="container mx-auto px-4 text-slate-400 text-xs space-y-3">
+            <div class="flex justify-center mb-2">
+                <div class="text-slate-200">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L4 5V11C4 16.5 12 21 12 21C12 21 20 16.5 20 11V5L12 2Z" fill="currentColor"/>
+                    </svg>
+                </div>
+            </div>
+            <p class="font-bold text-slate-500">GoAlert &copy; 2024 - Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Notificações (Toast) -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-slate-900 text-white px-6 py-4 rounded-2xl shadow-2xl translate-y-32 transition-all duration-300 flex items-center gap-3 z-[100] border-l-4 border-red-600">
+        <i class="lucide-info text-red-500"></i>
+        <span id="toast-msg" class="text-sm font-medium">Notificação</span>
+    </div>
+<script src="script.js"></script>
+</body>
+</html>
